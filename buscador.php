@@ -1,5 +1,22 @@
+<?php
+/**
+ * @author David Lorenzo Vazquez
+ * @author Ozem Ezbai Juarez Perez
+ * @author Ailin Alejandra Hernandez Pacheco
+ * @author Alexander Pablo Sanches
+ *
+ * @param string $claveEmocion Clave identificadora de la emoción seleccionada.
+ * @param array $catalogoEmociones Arreglo asociativo con los datos de emociones.
+ * @return array|null Datos de la emoción encontrada o null si no existe.
+ */
+// Convención [1. Nombres significativos]: nombre claro con verbo y parámetros descriptivos
+function obtenerEmocionPorClave(string $claveEmocion, array $catalogoEmociones): ?array {
+    return $catalogoEmociones[$claveEmocion] ?? null;
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
+<!-- Convención [2. Indentación]: bloques HTML anidados con sangría uniforme -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

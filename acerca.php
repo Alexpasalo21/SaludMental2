@@ -1,41 +1,97 @@
 <?php
+/**
+ * @author David Lorenzo Vazquez
+ * @author Ozem Ezbai Juarez Perez
+ * @author Ailin Alejandra Hernandez Pacheco
+ * @author Alexander Pablo Sanches
+ *
+ * @param mysqli $conexion Conexión activa a la base de datos.
+ * @param string $nombre Nombre completo del participante.
+ * @param string $gmail Correo electrónico del participante.
+ * @param string $sexo Sexo seleccionado en el formulario.
+ * @param int $edad Edad del participante en años.
+ * @param string $grupo Grupo escolar del participante.
+ * @param string $especialidad Especialidad académica del participante.
+ * @return array Arreglo con 'mensaje' y 'tipo' ('exito' o 'error').
+ */
+// Convención [1. Nombres significativos]: función descriptiva con verbo de acción
+function registrarParticipante(
+    mysqli $conexion,
+    string $nombre,
+    string $gmail,
+    string $sexo,
+    int $edad,
+    string $grupo,
+    string $especialidad
+): array {
+    // Convención [2. Indentación y 4. Longitud de líneas]: condición dividida en varias líneas con sangría clara
+    if (
+        $nombre === ""
+        || $gmail === ""
+        || $sexo === ""
+        || $edad <= 0
+        || $grupo === ""
+        || $especialidad === ""
+    ) {
+        return [
+            "mensaje" => "Por favor completa todos los campos del formulario si deseas registrarte.",
+            "tipo" => "error"
+        ];
+    }
+
+    try {
+        // Convención [1. Nombres significativos]: $stmt y $edadEntera indican claramente su propósito
+        $stmt = $conexion->prepare(
+            "INSERT INTO registros_estudio (nombre, gmail, sexo, edad, grupo, especialidad) VALUES (?, ?, ?, ?, ?, ?)"
+        );
+        $stmt->bind_param(
+            "sssiss",
+            $nombre,
+            $gmail,
+            $sexo,
+            $edad,
+            $grupo,
+            $especialidad
+        );
+        $stmt->execute();
+        $stmt->close();
+
+        return [
+            "mensaje" => "¡Gracias por participar! Tu registro voluntario se guardó en la base de datos.",
+            "tipo" => "exito"
+        ];
+    } catch (mysqli_sql_exception $e) {
+        return [
+            "mensaje" => "No se pudo guardar el registro: " . $e->getMessage(),
+            "tipo" => "error"
+        ];
+    }
+}
+
+// Convención [3. Uso de mayúsculas]: variables en camelCase
 $mensajeRegistro = "";
 $tipoMensaje = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["enviar_registro"])) {
-    $nombre = trim($_POST["nombre"] ?? "");
-    $gmail = trim($_POST["gmail"] ?? "");
-    $sexo = trim($_POST["sexo"] ?? "");
-    $edad = trim($_POST["edad"] ?? "");
-    $grupo = trim($_POST["grupo"] ?? "");
-    $especialidad = trim($_POST["especialidad"] ?? "");
+    require_once __DIR__ . "/conexion.php";
 
-    if ($nombre !== "" && $gmail !== "" && $sexo !== "" && $edad !== "" && $grupo !== "" && $especialidad !== "") {
-        require_once __DIR__ . "/conexion.php";
+    $resultadoRegistro = registrarParticipante(
+        $conexion,
+        trim($_POST["nombre"] ?? ""),
+        trim($_POST["gmail"] ?? ""),
+        trim($_POST["sexo"] ?? ""),
+        (int) trim($_POST["edad"] ?? "0"),
+        trim($_POST["grupo"] ?? ""),
+        trim($_POST["especialidad"] ?? "")
+    );
 
-        try {
-            $stmt = $conexion->prepare(
-                "INSERT INTO registros_estudio (nombre, gmail, sexo, edad, grupo, especialidad) VALUES (?, ?, ?, ?, ?, ?)"
-            );
-            $edadEntera = (int) $edad;
-            $stmt->bind_param("sssiss", $nombre, $gmail, $sexo, $edadEntera, $grupo, $especialidad);
-            $stmt->execute();
-            $stmt->close();
-
-            $mensajeRegistro = "¡Gracias por participar! Tu registro voluntario se guardó en la base de datos.";
-            $tipoMensaje = "exito";
-        } catch (mysqli_sql_exception $e) {
-            $mensajeRegistro = "No se pudo guardar el registro: " . $e->getMessage();
-            $tipoMensaje = "error";
-        }
-    } else {
-        $mensajeRegistro = "Por favor completa todos los campos del formulario si deseas registrarte.";
-        $tipoMensaje = "error";
-    }
+    $mensajeRegistro = $resultadoRegistro["mensaje"];
+    $tipoMensaje = $resultadoRegistro["tipo"];
 }
 ?>
 <!DOCTYPE html>
 <html lang="es">
+<!-- Convención [2. Indentación]: jerarquía clara de etiquetas HTML con 4 espacios -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

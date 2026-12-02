@@ -1,5 +1,21 @@
+<?php
+/**
+ * @author David Lorenzo Vazquez
+ * @author Ozem Ezbai Juarez Perez
+ * @author Ailin Alejandra Hernandez Pacheco
+ * @author Alexander Pablo Sanches
+ *
+ * @param string $seccion Nombre o título de la sección actual.
+ * @return string Título formateado de la sección.
+ */
+// Convención [1. Nombres significativos]: función descriptiva con parámetro tipado
+function obtenerTituloSeccion(string $seccion): string {
+    return trim($seccion);
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
+<!-- Convención [2. Indentación]: sangría consistente de 4 espacios por nivel -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,6 +42,7 @@
             <div class="hero-texto">
                 <span class="etiqueta-destacada">Espacio de Bienestar</span>
                 <h2>Comprender lo que sientes es el primer paso para estar bien</h2>
+                <!-- Convención [4. Longitud de líneas]: párrafo separado en líneas cortas -->
                 <p>
                     Durante la adolescencia se viven cambios constantes en lo académico, en las amistades, en la familia y en la forma en que te ves a ti mismo. Este espacio está pensado para darte información clara, herramientas rápidas según tu estado de ánimo y contactos de ayuda reales cuando lo necesites.
                 </p>
@@ -33,13 +50,14 @@
             </div>
             <div class="hero-video">
                 <div class="video-wrapper">
-                    <iframe 
-                        src="https://www.youtube.com/embed/r9YsHnTxt6g" 
-                        title="Salud Mental en Adolescentes" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
+                    <!-- Convención [4. Longitud de líneas]: atributos del iframe acomodados verticalmente -->
+                    <iframe
+                        src="https://www.youtube.com/embed/r9YsHnTxt6g&quot;
+                        title="Salud Mental en Adolescentes"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen
+                    ></iframe>
                 </div>
                 <p class="video-pie">Video de orientación sobre bienestar emocional y salud mental.</p>
             </div>

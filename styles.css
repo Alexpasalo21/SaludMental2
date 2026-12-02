@@ -1,3 +1,11 @@
+/**
+ * @author David Lorenzo Vazquez
+ * @author Ozem Ezbai Juarez Perez
+ * @author Ailin Alejandra Hernandez Pacheco
+ * @author Alexander Pablo Sanches
+ */
+
+/* Convención [2. Indentación y 5. Guía de estilo]: sangría uniforme de 2 espacios y formato limpio */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -11,6 +19,7 @@ body {
   line-height: 1.6;
 }
 
+/* Convención [1. Nombres significativos]: clases descriptivas de navegación y encabezado */
 .navbar {
   background-color: #ffffff;
   border-bottom: 2px solid #14532d;
@@ -97,6 +106,7 @@ body {
   vertical-align: middle;
 }
 
+/* Convención [4. Longitud de líneas]: propiedades separadas en líneas cortas */
 .btn-emocion {
   width: 100%;
   background-color: #ffffff;
@@ -520,6 +530,7 @@ body {
   font-size: 0.95rem;
 }
 
+/* Convención [2. Indentación y 4. Longitud de líneas]: reglas responsivas ordenadas */
 @media (max-width: 900px) {
   .hero-index,
   .grid-tres-columnas,
